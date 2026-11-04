@@ -295,6 +295,7 @@ body{font-family:'Heebo',Arial,sans-serif;background:#eef1f4;color:#2c3e50;direc
           <option value="גב ים - לוח ותשתית חשמל לחנויות קומה 7">
           <option value="מדעי הרוח - שיפוץ כיתות">
           <option value="אלישרא ITB פריסת כבלים">
+          <option value="בניין רפואה - מעבדת ד&quot;ר אימאן אלחטב">
         </datalist>
       </div>
       <div class="form-group">
@@ -1431,7 +1432,15 @@ const SECTIONS_P9 = [
   ]},
 ];
 
+const ROOMS_P10 = [
+  {id:'p10_lab', name:'מעבדת ד"ר אימאן אלחטב', floor:'בניין רפואה', type:'', sheet:12, icon:'🔬'},
+];
+
+// אותו כתב כמויות של הדסה בניין רפואה קומה 2
+const SECTIONS_P10 = SECTIONS_P3;
+
 function getSections(room){
+  if(room.sheet===12) return SECTIONS_P10;
   if(room.sheet===11) return SECTIONS_P9;
   if(room.sheet===10) return SECTIONS_P8;
   if(room.sheet===9) return SECTIONS_P7;
@@ -1454,6 +1463,7 @@ function getRooms(){
   if(state.projectType==='p7') return ROOMS_P7;
   if(state.projectType==='p8') return ROOMS_P8;
   if(state.projectType==='p9') return ROOMS_P9;
+  if(state.projectType==='p10') return ROOMS_P10;
   return ROOMS;
 }
 
@@ -1502,7 +1512,9 @@ function chooseProject(name, type){
 }
 
 function onProjectInput(val){
-  if(val.includes('מאיץ')||val.includes('אנרגיה')){
+  if(val.includes('אלחטב')||val.includes('אימאן')){
+    state.projectType='p10';
+  } else if(val.includes('מאיץ')||val.includes('אנרגיה')){
     state.projectType='p2';
   } else if(val.includes('הדסה')||val.includes('עין כרם')||val.includes('רפואה')){
     state.projectType='p3';
@@ -1751,7 +1763,7 @@ function countDoneItems(room){
 }
 
 function openRoom(roomId){
-  const room=[...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9].find(r=>r.id===roomId);
+  const room=[...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10].find(r=>r.id===roomId);
   state.currentRoom=room;
   if(!state.data[roomId]) state.data[roomId]={};
   document.getElementById('count-room-name').textContent=room.name+(room.type?' – '+room.type:'');
@@ -1995,7 +2007,7 @@ function shareSummaryImage(){
 }
 
 function showSignsSend(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
   const pt=state.projectType||'p1';
   const signs=state.signs[pt]||[];
   document.getElementById('signs-send-info').textContent=(projNames[pt]||state.project)+' | '+new Date().toLocaleDateString('he-IL');
@@ -2007,7 +2019,7 @@ function showSignsSend(){
 }
 
 function buildSignsText(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
   const pt=state.projectType||'p1';
   const signs=state.signs[pt]||[];
   const now=new Date().toLocaleDateString('he-IL');
@@ -2039,7 +2051,7 @@ function sendSignsWhatsApp(){
 
 function sendSignsEmail(e){
   e.preventDefault();
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
   const pt=state.projectType||'p1';
   const subject=encodeURIComponent(`רשימת שלטים – ${projNames[pt]||state.project} – ${new Date().toLocaleDateString('he-IL')}`);
   const body=encodeURIComponent(buildSignsText());
@@ -2076,7 +2088,7 @@ function saveToStorage(){
 
 function showSigns(){
   try{
-    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
     const titleEl=document.getElementById('signs-title');
     if(titleEl) titleEl.textContent='🪧 שלטים — '+(projNames[state.projectType||'p1']||state.project);
     const formEl=document.getElementById('signs-form');
@@ -2340,7 +2352,7 @@ function submitSigns(){
   const pt=state.projectType||'p1';
   const signs=(state.signs&&state.signs[pt])||[];
   if(!signs.length){alert('אין שלטים ברשימה');return;}
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
   const proj=projNames[pt]||state.project;
   const foreman=state.foreman||'';
 
@@ -2378,7 +2390,7 @@ function submitSigns(){
 }
 
 function sendSignsWhatsApp(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
   const pt=state.projectType||'p1';
   const proj=projNames[pt]||state.project;
   const foreman=state.foreman||'';
@@ -2389,7 +2401,7 @@ function sendSignsWhatsApp(){
 
 function sendSignsEmail(e){
   if(e) e.preventDefault();
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
   const pt=state.projectType||'p1';
   const proj=projNames[pt]||state.project;
   const subject=encodeURIComponent(`רשימת שלטים – ${proj} – ${new Date().toLocaleDateString('he-IL')}`);
@@ -2399,7 +2411,7 @@ function sendSignsEmail(e){
 
 async function downloadSignsExcel(){
   try{
-    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
     const pt=state.projectType||'p1';
     const signs=(state.signs&&state.signs[pt])||[];
     const proj=projNames[pt]||state.project;
@@ -2604,7 +2616,7 @@ function filterHistByProject(hist){
 function showHistory(){
   showScreen('history');
   // עדכון כותרת לפי פרויקט
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב'};
   document.querySelector('#screen-history .hist-wrap div[style*="font-size:18px"]').textContent='היסטוריית ספירות — '+(projNames[state.projectType||'p1']||state.project);
   const el=document.getElementById('hist-list');
   if(db){
@@ -2691,6 +2703,8 @@ async function downloadHistSummary(){
 
     const chapters = state.projectType==='p2' ? [
       {title:'פרק 08 - עבודות חשמל: בניין מאיץ מרכז אנרגיה', sheet:4},
+    ] : state.projectType==='p10' ? [
+      {title:'פרק 08 - עבודות חשמל: בניין רפואה - מעבדת ד\"ר אימאן אלחטב', sheet:12},
     ] : state.projectType==='p3' ? [
       {title:'פרק 08 - עבודות חשמל: הדסה עין כרם בניין רפואה קומה 2', sheet:5},
     ] : state.projectType==='p4' ? [
@@ -2746,7 +2760,7 @@ async function downloadHistSummary(){
     ws.addRow([]);
 
     chapters.forEach(ch => {
-      const chRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9].filter(r=>r.sheet===ch.sheet);
+      const chRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10].filter(r=>r.sheet===ch.sheet);
       if(!chRooms.length) return;
       const sections = getSections(chRooms[0]);
 
@@ -2919,6 +2933,8 @@ async function downloadExcel(){
 
   const chapters = state.projectType==='p2' ? [
     {title:'פרק 08 - עבודות חשמל: בניין מאיץ מרכז אנרגיה', sheet:4},
+  ] : state.projectType==='p10' ? [
+    {title:'פרק 08 - עבודות חשמל: בניין רפואה - מעבדת ד\"ר אימאן אלחטב', sheet:12},
   ] : state.projectType==='p3' ? [
     {title:'פרק 08 - עבודות חשמל: הדסה עין כרם בניין רפואה קומה 2', sheet:5},
   ] : state.projectType==='p8' ? [
@@ -3298,12 +3314,14 @@ const PROJ_META = {
   p6: {name:'אלישרא - אתרוג UPS', icon:'⚡'},
   p7: {name:'גב ים - חנויות', icon:'🏪'},
   p8: {name:'מדעי הרוח - שיפוץ כיתות', icon:'🎓'},
-  p9: {name:'אלישרא ITB - פריסת כבלים', icon:'🔌'}
+  p9: {name:'אלישרא ITB - פריסת כבלים', icon:'🔌'},
+  p10: {name:'רפואה - מעבדת ד"ר אלחטב', icon:'🔬'}
 };
 
 function detectProjectType(d){
   if(d.projectType && d.projectType!=='p1') return d.projectType;
   const name = (d.project||'').toLowerCase();
+  if(name.includes('אלחטב') || name.includes('אימאן')) return 'p10';
   if(name.includes('מאיץ') || name.includes('maatz')) return 'p2';
   if(name.includes('הדסה') || name.includes('hadassah')) return 'p3';
   if(name.includes('גוף תאורה') || name.includes('חד תכליתי')) return 'p5';
@@ -3434,7 +3452,7 @@ async function downloadPricedExcel(groupIdx){
     if(validDocs.length===0){ alert('לא נמצאו נתונים'); return; }
 
     const d0 = validDocs[0].data();
-    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9];
+    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10];
     const roomsData = {};
     const roomOrder = [];
     validDocs.forEach(doc=>{
@@ -3533,7 +3551,7 @@ async function downloadPricedExcel(groupIdx){
 
 async function downloadPricedExcelMulti(groupIdxs){
   try {
-    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9];
+    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10];
     const wb = new ExcelJS.Workbook();
     wb.creator = 'י.שכטר';
     const orange='FFF5C400', white='FFFFFFFF', darkBg='FF2d3f50';

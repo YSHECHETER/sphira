@@ -296,6 +296,7 @@ body{font-family:'Heebo',Arial,sans-serif;background:#eef1f4;color:#2c3e50;direc
           <option value="מדעי הרוח - שיפוץ כיתות">
           <option value="אלישרא ITB פריסת כבלים">
           <option value="אלישרא ETR44">
+          <option value="אלישרא - סבאן">
           <option value="בניין רפואה - מעבדת ד&quot;ר אימאן אלחטב">
         </datalist>
       </div>
@@ -1454,7 +1455,29 @@ const SECTIONS_P11 = [
   ]},
 ];
 
+// אלישרא - סבאן — לפי מכרז מעודכן 08.07.26 (ללא מחירים)
+const ROOMS_P12 = [
+  {id:'p12_main', name:'סבאן', floor:'אלישרא', type:'', sheet:14, icon:'🏭'},
+];
+
+const SECTIONS_P12 = [
+  {name:'אלישרא - סבאן', num:'01.1', note:'לפי מכרז אלישרא - סבאן מעודכן 08.07.26.', items:[
+    {id:'p12_1_010',num:'01.1.010',desc:"אספקה והתקנה כבל 4*70 מ\"מ נחושת + הארקה 35 מ\"מ מלוח ראשי קיים לאולם ייצור יהב אל אולם הרכבות, כולל תשתית כנדרש עד לוח החשמל שיזין את התנור והמרעד",unit:"מטר",est:60,price:0},
+    {id:'p12_1_020',num:'01.1.020',desc:"אספקה והתקנה לוח חשמל לפי תכנית - ציוד ABB",unit:"יח'",est:1,price:0},
+    {id:'p12_1_030',num:'01.1.030',desc:"אספקה והתקנת מפסק 200 אמפר תיבה יצוקה של ABB. ההתקנה תהיה בשעות לא שגרתיות",unit:"יח'",est:1,price:0},
+    {id:'p12_1_040',num:'01.1.040',desc:"אספקה והתקנה ISO כולל חצי אוטומט מתאים, כולל שני סלילי הפסקה בשני מפסקים תיבה יצוקה, כולל חיווט הגידים אל ה-ISO (כלול)",unit:"יח'",est:1,price:0},
+    {id:'p12_1_050',num:'01.1.050',desc:"אספקה והתקנת שקע אינטרלוק 125 אמפר למרעד כולל הזנתו מהלוח החדש בכבל 5*25, כולל תשתית כנדרש בחוק. השקע יותקן 10 מטר מלוח החשמל",unit:"יח'",est:1,price:0},
+    {id:'p12_1_060',num:'01.1.060',desc:"אספקה והתקנת שקע אינטרלוק 63 אמפר לתנור כולל הזנתו מהלוח החדש בכבל 5*16, כולל תשתית כנדרש בחוק. השקע יותקן 10 מטר מלוח החשמל",unit:"יח'",est:1,price:0},
+    {id:'p12_1_070',num:'01.1.070',desc:"אספקה והתקנה שקע אינטרלוק קירור לתנור 32 אמפר תלת פאזי בכבל 5*6 מ\"מ עד 10 מטר, כולל תשתית כנדרש",unit:"יח'",est:1,price:0},
+    {id:'p12_1_080',num:'01.1.080',desc:"אספקה והתקנה מפסק חירום כולל כבילה ללוח החשמל, כולל תשתית כנדרש וחיווטו משני הצדדים",unit:"יח'",est:1,price:0},
+    {id:'p12_1_090',num:'01.1.090',desc:"אספקה והתקנת כבל 3*2.5 שקעים ותאורה - אספקה ללוח; אספקה והתקנת כבל 3*2.5 למזגן מהמחסן אל לוח ראשי",unit:"יח'",est:1,price:0},
+    {id:'p12_1_100',num:'01.1.100',desc:"אספקה והתקנה כבל 5*16 ירוק מלוח SAB4 אל מגבר מרעד שבמחסן, כולל אספקה והתקנה שקע אינטרלוק תלת פאזי, כולל תשתית כנדרש",unit:"יח'",est:1,price:0},
+    {id:'p12_1_110',num:'01.1.110',desc:"פירוק ופינוי 4 לוחות חשמל וכל הכבילה עד נקודות קצה, כולל קופסאות CI על מהדקים במידה ויידרש",unit:"יח'",est:1,price:0},
+  ]},
+];
+
 function getSections(room){
+  if(room.sheet===14) return SECTIONS_P12;
   if(room.sheet===13) return SECTIONS_P11;
   if(room.sheet===12) return SECTIONS_P10;
   if(room.sheet===11) return SECTIONS_P9;
@@ -1481,6 +1504,7 @@ function getRooms(){
   if(state.projectType==='p9') return ROOMS_P9;
   if(state.projectType==='p10') return ROOMS_P10;
   if(state.projectType==='p11') return ROOMS_P11;
+  if(state.projectType==='p12') return ROOMS_P12;
   return ROOMS;
 }
 
@@ -1529,7 +1553,9 @@ function chooseProject(name, type){
 }
 
 function onProjectInput(val){
-  if(val.includes('ETR')||val.includes('etr')){
+  if(val.includes('סבאן')){
+    state.projectType='p12';
+  } else if(val.includes('ETR')||val.includes('etr')){
     state.projectType='p11';
   } else if(val.includes('אלחטב')||val.includes('אימאן')){
     state.projectType='p10';
@@ -1782,7 +1808,7 @@ function countDoneItems(room){
 }
 
 function openRoom(roomId){
-  const room=[...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11].find(r=>r.id===roomId);
+  const room=[...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12].find(r=>r.id===roomId);
   state.currentRoom=room;
   if(!state.data[roomId]) state.data[roomId]={};
   document.getElementById('count-room-name').textContent=room.name+(room.type?' – '+room.type:'');
@@ -2026,7 +2052,7 @@ function shareSummaryImage(){
 }
 
 function showSignsSend(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
   const pt=state.projectType||'p1';
   const signs=state.signs[pt]||[];
   document.getElementById('signs-send-info').textContent=(projNames[pt]||state.project)+' | '+new Date().toLocaleDateString('he-IL');
@@ -2038,7 +2064,7 @@ function showSignsSend(){
 }
 
 function buildSignsText(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
   const pt=state.projectType||'p1';
   const signs=state.signs[pt]||[];
   const now=new Date().toLocaleDateString('he-IL');
@@ -2070,7 +2096,7 @@ function sendSignsWhatsApp(){
 
 function sendSignsEmail(e){
   e.preventDefault();
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
   const pt=state.projectType||'p1';
   const subject=encodeURIComponent(`רשימת שלטים – ${projNames[pt]||state.project} – ${new Date().toLocaleDateString('he-IL')}`);
   const body=encodeURIComponent(buildSignsText());
@@ -2107,7 +2133,7 @@ function saveToStorage(){
 
 function showSigns(){
   try{
-    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
     const titleEl=document.getElementById('signs-title');
     if(titleEl) titleEl.textContent='🪧 שלטים — '+(projNames[state.projectType||'p1']||state.project);
     const formEl=document.getElementById('signs-form');
@@ -2371,7 +2397,7 @@ function submitSigns(){
   const pt=state.projectType||'p1';
   const signs=(state.signs&&state.signs[pt])||[];
   if(!signs.length){alert('אין שלטים ברשימה');return;}
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
   const proj=projNames[pt]||state.project;
   const foreman=state.foreman||'';
 
@@ -2409,7 +2435,7 @@ function submitSigns(){
 }
 
 function sendSignsWhatsApp(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
   const pt=state.projectType||'p1';
   const proj=projNames[pt]||state.project;
   const foreman=state.foreman||'';
@@ -2420,7 +2446,7 @@ function sendSignsWhatsApp(){
 
 function sendSignsEmail(e){
   if(e) e.preventDefault();
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
   const pt=state.projectType||'p1';
   const proj=projNames[pt]||state.project;
   const subject=encodeURIComponent(`רשימת שלטים – ${proj} – ${new Date().toLocaleDateString('he-IL')}`);
@@ -2430,7 +2456,7 @@ function sendSignsEmail(e){
 
 async function downloadSignsExcel(){
   try{
-    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
     const pt=state.projectType||'p1';
     const signs=(state.signs&&state.signs[pt])||[];
     const proj=projNames[pt]||state.project;
@@ -2635,7 +2661,7 @@ function filterHistByProject(hist){
 function showHistory(){
   showScreen('history');
   // עדכון כותרת לפי פרויקט
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
   document.querySelector('#screen-history .hist-wrap div[style*="font-size:18px"]').textContent='היסטוריית ספירות — '+(projNames[state.projectType||'p1']||state.project);
   const el=document.getElementById('hist-list');
   if(db){
@@ -2722,6 +2748,8 @@ async function downloadHistSummary(){
 
     const chapters = state.projectType==='p2' ? [
       {title:'פרק 08 - עבודות חשמל: בניין מאיץ מרכז אנרגיה', sheet:4},
+    ] : state.projectType==='p12' ? [
+      {title:'אלישרא - סבאן', sheet:14},
     ] : state.projectType==='p11' ? [
       {title:'אלישרא ETR44', sheet:13},
     ] : state.projectType==='p10' ? [
@@ -2781,7 +2809,7 @@ async function downloadHistSummary(){
     ws.addRow([]);
 
     chapters.forEach(ch => {
-      const chRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11].filter(r=>r.sheet===ch.sheet);
+      const chRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12].filter(r=>r.sheet===ch.sheet);
       if(!chRooms.length) return;
       const sections = getSections(chRooms[0]);
 
@@ -2954,7 +2982,9 @@ async function downloadExcel(){
 
   const chapters = state.projectType==='p2' ? [
     {title:'פרק 08 - עבודות חשמל: בניין מאיץ מרכז אנרגיה', sheet:4},
-  ] : state.projectType==='p11' ? [
+  ] : state.projectType==='p12' ? [
+      {title:'אלישרא - סבאן', sheet:14},
+    ] : state.projectType==='p11' ? [
       {title:'אלישרא ETR44', sheet:13},
     ] : state.projectType==='p10' ? [
     {title:'פרק 08 - עבודות חשמל: בניין רפואה - מעבדת ד\"ר אימאן אלחטב', sheet:12},
@@ -3339,12 +3369,14 @@ const PROJ_META = {
   p8: {name:'מדעי הרוח - שיפוץ כיתות', icon:'🎓'},
   p9: {name:'אלישרא ITB - פריסת כבלים', icon:'🔌'},
   p10: {name:'רפואה - מעבדת ד"ר אלחטב', icon:'🔬'},
-  p11: {name:'אלישרא ETR44', icon:'🔌'}
+  p11: {name:'אלישרא ETR44', icon:'🔌'},
+  p12: {name:'אלישרא - סבאן', icon:'🏭'}
 };
 
 function detectProjectType(d){
   if(d.projectType && d.projectType!=='p1') return d.projectType;
   const name = (d.project||'').toLowerCase();
+  if(name.includes('סבאן')) return 'p12';
   if(name.includes('etr')) return 'p11';
   if(name.includes('אלחטב') || name.includes('אימאן')) return 'p10';
   if(name.includes('מאיץ') || name.includes('maatz')) return 'p2';
@@ -3477,7 +3509,7 @@ async function downloadPricedExcel(groupIdx){
     if(validDocs.length===0){ alert('לא נמצאו נתונים'); return; }
 
     const d0 = validDocs[0].data();
-    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11];
+    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12];
     const roomsData = {};
     const roomOrder = [];
     validDocs.forEach(doc=>{
@@ -3576,7 +3608,7 @@ async function downloadPricedExcel(groupIdx){
 
 async function downloadPricedExcelMulti(groupIdxs){
   try {
-    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11];
+    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12];
     const wb = new ExcelJS.Workbook();
     wb.creator = 'י.שכטר';
     const orange='FFF5C400', white='FFFFFFFF', darkBg='FF2d3f50';

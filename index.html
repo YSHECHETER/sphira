@@ -297,6 +297,7 @@ body{font-family:'Heebo',Arial,sans-serif;background:#eef1f4;color:#2c3e50;direc
           <option value="אלישרא ITB פריסת כבלים">
           <option value="אלישרא ETR44">
           <option value="אלישרא - סבאן">
+          <option value="דנון - בית ספר לבישול">
           <option value="בניין רפואה - מעבדת ד&quot;ר אימאן אלחטב">
         </datalist>
       </div>
@@ -1476,7 +1477,92 @@ const SECTIONS_P12 = [
   ]},
 ];
 
+// דנון - בית ספר לבישול, מבנה 37 יריד המזרח, שלב א' — לפי כתב כמויות 07.09.2026 (ללא מחירים)
+const ROOMS_P13 = [
+  {id:'p13_konditoria', name:"כיתת קונדיטוריה", floor:'דנון - בית ספר לבישול', type:'', sheet:15, icon:'🎂'},
+  {id:'p13_bishul', name:"כיתת בישול", floor:'דנון - בית ספר לבישול', type:'', sheet:15, icon:'🍳'},
+  {id:'p13_hachanot', name:"חדר הכנות", floor:'דנון - בית ספר לבישול', type:'', sheet:15, icon:'🔪'},
+  {id:'p13_shtifa', name:"חדר שטיפה", floor:'דנון - בית ספר לבישול', type:'', sheet:15, icon:'🚿'},
+  {id:'p13_lockers', name:"חדר לוקרים/שירותים", floor:'דנון - בית ספר לבישול', type:'', sheet:15, icon:'🚻'},
+];
+
+const SECTIONS_P13 = [
+  {name:"פרק 1 - חיבור חח\"י, לוח חשמל ראשי ופנלים", num:"1", items:[
+    {id:"p13_1_01",num:"1.01",desc:"תיאום, הזמנה וליווי חיבור חשמל תלת-פאזי מול חח\"י, כולל שרוולים, הכנת מקום לארון מנייה, תיאומים והשתתפות בביקורת. מפסק ראשי בלוח 3x250A לפי סכימת הלוח",unit:"קומפ'",est:1,price:0},
+    {id:"p13_1_02",num:"1.02",desc:"לוח חשמל ראשי, מבנה פח IP54, לפי סכימה E-Panel-1007: פסי צבירה 3x400A W1, שדה תאורה WL1, שדה הזנות+מיזוג, שדה ציוד מטבחי W3 ושדה ציוד כיתת קונדיטוריה W2. כולל אביזרים, שילוט, סכמות, הובלה, התקנה, חיווט והרצה",unit:"קומפ'",est:1,price:0},
+    {id:"p13_1_04",num:"1.04",desc:"פנל כבאים FPL לניתוק מתח בהתאם לפרוגרמת הבטיחות, כולל שילוט, חיווט וממסרי הפסקה, קומפלט",unit:"קומפ'",est:1,price:0},
+    {id:"p13_1_05",num:"1.05",desc:"הזנת רכזת גילוי אש מהלוח הראשי בכבל N2XY 3x1.5 במעגל נפרד (FN18) כולל צנרת וחיבור",unit:"קומפ'",est:1,price:0},
+    {id:"p13_1_06",num:"1.06",desc:"פס השוואת פוטנציאלים קומתי (פה\"פ) כולל הדקים, חיבורים, שילוט ובדיקת רציפות",unit:"קומפ'",est:1,price:0},
+    {id:"p13_1_07",num:"1.07",desc:"הארקת שירותים מתכתיים בקומה לפה\"פ הקומתי בגיד נחושת בחתך מינימלי 16 ממ\"ר, כולל שילוט",unit:"נק'",est:20,price:0},
+  ]},
+  {name:"פרק 2 - תשתיות: תעלות, צנרת, חירוץ וירידות", num:"2", items:[
+    {id:"p13_2_01",num:"2.01",desc:"תעלת רשת מגולוונת לכבלי חשמל ותקשורת ברוחב 400 מ\"מ מעל תקרה מונמכת, כולל תמיכות במרווח עד 1.5 מ', מחברים, פינות וחיזוקים",unit:"מ\"א",est:45,price:0},
+    {id:"p13_2_02",num:"2.02",desc:"תעלת רשת מגולוונת ברוחב 200 מ\"מ מעל תקרה מונמכת, כולל תמיכות ואביזרי חיבור",unit:"מ\"א",est:60,price:0},
+    {id:"p13_2_05",num:"2.05",desc:"צינור חשמל ראשי מריכפלקס 75 מ\"מ ברצפה, בקירות או מעל תקרה מונמכת - מקטעי תשתית ראשית בלבד",unit:"מ\"א",est:10,price:0},
+    {id:"p13_2_07",num:"2.07",desc:"מקבץ צנרת 4x25 מ\"מ כמסומן בתוכנית",unit:"מ\"א",est:14,price:0},
+    {id:"p13_2_08",num:"2.08",desc:"מקבץ צנרת 2x25 מ\"מ כמסומן בתוכנית",unit:"מ\"א",est:10,price:0},
+  ]},
+  {name:"פרק 3 - נקודות הזנה ייעודיות לציוד (שדה ציוד מטבחי W3 ושדה קונדיטוריה W2)", num:"3", items:[
+    {id:"p13_3_01",num:"3.01",desc:"נקודת הזנה תלת-פאזית לווסת תדר (VFD) של מנדף, מא\"ז 3x16A, כבל N2XY 5x2.5, כולל מפסק ביטחון וקופסת חיבורים, בתיאום יצרן המנדפים",unit:"נק'",est:2,price:0},
+    {id:"p13_3_02",num:"3.02",desc:"נקודת הזנה תלת-פאזית לתנור קומביסטימר / יחידת חימום, מא\"ז 3x40A + ממסר פחת 4x40A/30mA סוג A, כבל N2XY 5x10, כולל שקע CEE 3x32A ומפסק ביטחון",unit:"נק'",est:5,price:0},
+    {id:"p13_3_03",num:"3.03",desc:"הרכב שקעים NPL: שקע CEE תלת-פאזי 32A + שקע CEE חד-פאזי 16A + 2 שקעים ישראליים, גובה 160 ס\"מ, כבל N2XY 5x10, מא\"ז 3x40A + פחת",unit:"יח'",est:2,price:0},
+    {id:"p13_3_04",num:"3.04",desc:"נקודת הזנה תלת-פאזית למרדדת, מא\"ז 3x40A + פחת, כבל N2XY 5x10, שקע CEE 3x32A ומפסק ביטחון",unit:"נק'",est:2,price:0},
+    {id:"p13_3_05",num:"3.05",desc:"נקודת הזנה תלת-פאזית למדיח כלים תעשייתי, מא\"ז 3x16A, כבל N2XY 5x2.5, H=60 ס\"מ, כולל מפסק ביטחון",unit:"נק'",est:2,price:0},
+    {id:"p13_3_06",num:"3.06",desc:"נקודת שקע לריטרדר במעגל נפרד, כולל מפסק ביטחון",unit:"נק'",est:2,price:0},
+    {id:"p13_3_07",num:"3.07",desc:"נקודת שקע למקרר / מקפיא / מקרר דלפק במעגל נפרד",unit:"נק'",est:7,price:0},
+    {id:"p13_3_08",num:"3.08",desc:"נקודת שקע כח לשוק-פריזר במעגל נפרד (מחוץ לאי המרכזי)",unit:"נק'",est:1,price:0},
+    {id:"p13_3_09",num:"3.09",desc:"נקודת שקע למיקרוגל במעגל נפרד",unit:"נק'",est:1,price:0},
+    {id:"p13_3_10",num:"3.10",desc:"נקודת שקע למיחם גז / מיחם מים במעגל נפרד",unit:"נק'",est:1,price:0},
+    {id:"p13_3_11",num:"3.11",desc:"שקעי כח באי המרכזי של כיתת הקונדיטוריה - השקעים באספקת ספק הציוד; הקבלן יניח כבילה N2XY 3x2.5 מהלוח בתעלת הרצפה, יחבר ויסמן",unit:"נק'",est:16,price:0},
+    {id:"p13_3_12",num:"3.12",desc:"שקעי שירות כפולים באי המרכזי - אספקה ע\"י ספק הציוד; הקבלן יניח כבילה N2XY 3x2.5, יחבר ויסמן",unit:"נק'",est:9,price:0},
+    {id:"p13_3_13",num:"3.13",desc:"שקעי שוק-פריזר באי המרכזי - אספקה ע\"י ספק הציוד; הקבלן יניח כבילה, יחבר ויסמן",unit:"נק'",est:4,price:0},
+    {id:"p13_3_14",num:"3.14",desc:"מעגל שמור/שונות בלוח, כולל מא\"ז, סימון, שילוט וצנרת ריקה עד תקרה/תעלה",unit:"קומפ'",est:6,price:0},
+  ]},
+  {name:"פרק 4 - נקודות שקעי שירות ומולטימדיה", num:"4", items:[
+    {id:"p13_4_01",num:"4.01",desc:"נקודת שקע שירות כפול 16A מוגן מים IP44 עם הארקה, תה\"ט או עה\"ט או מחובר לציוד/ריהוט קבוע, כבל N2XY 3x2.5, גובה H=100/110 ס\"מ, קומפלט",unit:"נק'",est:14,price:0},
+    {id:"p13_4_02",num:"4.02",desc:"נקודת שקע שירות כפול 16A מוגן מים בחדר לוקרים / שירותים / שטחי שירות",unit:"נק'",est:2,price:0},
+    {id:"p13_4_03",num:"4.03",desc:"נקודת שקע למסך טלוויזיה על הקורה H=260 ס\"מ, כולל נקודת תקשורת צמודה, קומפלט",unit:"נק'",est:4,price:0},
+  ]},
+  {name:"פרק 5 - תאורה, פיקוד תאורה ותאורת חירום", num:"5", items:[
+    {id:"p13_5_01",num:"5.01",desc:"נקודת מאור שקועה בתקרה מונמכת, כולל צנרת, חיווט, קופסת חיבורים, חלקה היחסי במעגל וחיבור גוף התאורה (הגוף באספקת המזמין/אדריכל)",unit:"נק'",est:93,price:0},
+    {id:"p13_5_02",num:"5.02",desc:"נקודת מאור מסוג ב' לפי סימון נפרד בתוכנית התאורה (עגול עם סימון פנימי), קומפלט",unit:"נק'",est:5,price:0},
+    {id:"p13_5_03",num:"5.03",desc:"מעגל מאור קומפלט: מא\"ז 10A בלוח, כבל N2XY 3x1.5, סימון ושילוט",unit:"מעגל",est:11,price:0},
+    {id:"p13_5_04",num:"5.04",desc:"פיקוד תאורה: ממסר צעד בלוח + נקודת לחצן/מפסק פיקוד לרבות חיווט פיקוד",unit:"יח'",est:4,price:0},
+    {id:"p13_5_05",num:"5.05",desc:"נקודת מפסק / לחצן תאורה תה\"ט, כולל קופסה, מסגרת וחיווט",unit:"נק'",est:14,price:0},
+    {id:"p13_5_06",num:"5.06",desc:"מעגל תאורת חירום קומפלט",unit:"קומפ'",est:1,price:0},
+    {id:"p13_5_07",num:"5.07",desc:"גוף תאורת חירום / שלט הכוונה מואר לפי ת\"י 20 חלק 2.22, כולל התקנה, חיבור ובדיקה",unit:"יח'",est:12,price:0},
+    {id:"p13_5_08",num:"5.08",desc:"תשתית לפס תאורה נסתר למדף תחתון H=150 ס\"מ, כולל צנרת, הזנה, ספק כח ומפסק (הפס באספקת האדריכל)",unit:"קומפ'",est:4,price:0},
+  ]},
+  {name:"פרק 6 - מיזוג אוויר, מנדפים ואוורור", num:"6", items:[
+    {id:"p13_6_01",num:"6.01",desc:"נקודת הזנה תלת-פאזית 16A ליחידת מיזוג אוויר, כולל מפסק ביטחון ליד היחידה; ההתקנה לאחר הגעת היחידה, סוג ומיקום לתיאום מול יועץ מ\"א",unit:"נק'",est:3,price:0},
+    {id:"p13_6_02",num:"6.02",desc:"נקודת הזנה חד-פאזית 16A למפוח מנדף / מפוח אוורור / צרכן שירות, כולל מפסק ביטחון",unit:"נק'",est:4,price:0},
+    {id:"p13_6_03",num:"6.03",desc:"תשתית חשמל עבור מנדפים - בשיתוף יצרן המנדפים (צנרת, כבילה, פיקוד ותיאום)",unit:"קומפ'",est:1,price:0},
+    {id:"p13_6_04",num:"6.04",desc:"תשתית חשמל עבור מזגנים - בשיתוף ספק המיזוג (צנרת, כבילה, פיקוד ותיאום)",unit:"קומפ'",est:1,price:0},
+    {id:"p13_6_05",num:"6.05",desc:"נקודת מאוורר / ונטה לשירותים כולל חיבור למפסק או לחיישן נוכחות",unit:"נק'",est:2,price:0},
+  ]},
+  {name:"פרק 7 - תקשורת ומולטימדיה", num:"7", items:[
+    {id:"p13_7_03",num:"7.03",desc:"הכנה למצלמת אבטחה: צנרת + כבל רשת עד ארון התקשורת, כולל קופסה",unit:"נק'",est:3,price:0},
+    {id:"p13_7_04",num:"7.04",desc:"הכנת תשתית לחיבור ספק אינטרנט מנקודת הכניסה לארון התקשורת",unit:"קומפ'",est:1,price:0},
+  ]},
+  {name:"פרק 8 - גילוי אש, כריזה ובטיחות", num:"8", items:[
+    {id:"p13_8_01",num:"8.01",desc:"תשתית צנרת וכבילה למערכת גילוי אש וכריזה לפי דרישות יועץ הבטיחות (הרכזת והגלאים אינם נמדדים בפרק זה)",unit:"קומפ'",est:1,price:0},
+    {id:"p13_8_02",num:"8.02",desc:"תיאום, בדיקה ומסירה מול יועץ הבטיחות וכיבוי אש, כולל ניתוק מתח דרך פנל הכבאים",unit:"קומפ'",est:1,price:0},
+  ]},
+  {name:"פרק 9 - בדיקות, תיעוד ומסירה", num:"9", items:[
+    {id:"p13_9_01",num:"9.01",desc:"בדיקת המתקן ע\"י בודק חשמל מוסמך, כולל תיקון ליקויים עד קבלת אישור",unit:"קומפ'",est:1,price:0},
+    {id:"p13_9_02",num:"9.02",desc:"תוכניות עדות (AS-MADE) וסכמות לוחות מעודכנות, קבצי DWG ו-PDF",unit:"קומפ'",est:1,price:0},
+    {id:"p13_9_03",num:"9.03",desc:"שילוט וסימון מלא של מעגלים, אביזרים, שקעים ולוחות בכל המבנה",unit:"קומפ'",est:1,price:0},
+    {id:"p13_9_04",num:"9.04",desc:"הדרכה, הרצה ומסירה מסודרת כולל תיק מתקן",unit:"קומפ'",est:1,price:0},
+  ]},
+  {name:"פרק 10 - הכנות לשלב ב' (חלל עתידי כ-70-80 מ\"ר) - הכנות בלבד", num:"10", items:[
+    {id:"p13_10_01",num:"10.01",desc:"שרוול 75 מ\"מ מהלוח הראשי עד גבול החלל העתידי, כולל חוט משיכה, סימון וסגירה אטומה",unit:"קומפ'",est:1,price:0},
+    {id:"p13_10_03",num:"10.03",desc:"הארכת תעלת רשת 200 מ\"מ עד גבול החלל העתידי, כולל מכסה וסגירה",unit:"מ\"א",est:12,price:0},
+    {id:"p13_10_04",num:"10.04",desc:"תיאום עם מתכנן החשמל להתאמת גודל החיבור והלוח להרחבה עתידית, כולל מאזן עומסים מעודכן",unit:"קומפ'",est:1,price:0},
+  ]},
+];
+
 function getSections(room){
+  if(room.sheet===15) return SECTIONS_P13;
   if(room.sheet===14) return SECTIONS_P12;
   if(room.sheet===13) return SECTIONS_P11;
   if(room.sheet===12) return SECTIONS_P10;
@@ -1505,6 +1591,7 @@ function getRooms(){
   if(state.projectType==='p10') return ROOMS_P10;
   if(state.projectType==='p11') return ROOMS_P11;
   if(state.projectType==='p12') return ROOMS_P12;
+  if(state.projectType==='p13') return ROOMS_P13;
   return ROOMS;
 }
 
@@ -1553,7 +1640,9 @@ function chooseProject(name, type){
 }
 
 function onProjectInput(val){
-  if(val.includes('סבאן')){
+  if(val.includes('דנון')||val.includes('בית ספר לבישול')){
+    state.projectType='p13';
+  } else if(val.includes('סבאן')){
     state.projectType='p12';
   } else if(val.includes('ETR')||val.includes('etr')){
     state.projectType='p11';
@@ -1808,7 +1897,7 @@ function countDoneItems(room){
 }
 
 function openRoom(roomId){
-  const room=[...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12].find(r=>r.id===roomId);
+  const room=[...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13].find(r=>r.id===roomId);
   state.currentRoom=room;
   if(!state.data[roomId]) state.data[roomId]={};
   document.getElementById('count-room-name').textContent=room.name+(room.type?' – '+room.type:'');
@@ -2052,7 +2141,7 @@ function shareSummaryImage(){
 }
 
 function showSignsSend(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
   const pt=state.projectType||'p1';
   const signs=state.signs[pt]||[];
   document.getElementById('signs-send-info').textContent=(projNames[pt]||state.project)+' | '+new Date().toLocaleDateString('he-IL');
@@ -2064,7 +2153,7 @@ function showSignsSend(){
 }
 
 function buildSignsText(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
   const pt=state.projectType||'p1';
   const signs=state.signs[pt]||[];
   const now=new Date().toLocaleDateString('he-IL');
@@ -2096,7 +2185,7 @@ function sendSignsWhatsApp(){
 
 function sendSignsEmail(e){
   e.preventDefault();
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
   const pt=state.projectType||'p1';
   const subject=encodeURIComponent(`רשימת שלטים – ${projNames[pt]||state.project} – ${new Date().toLocaleDateString('he-IL')}`);
   const body=encodeURIComponent(buildSignsText());
@@ -2133,7 +2222,7 @@ function saveToStorage(){
 
 function showSigns(){
   try{
-    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
     const titleEl=document.getElementById('signs-title');
     if(titleEl) titleEl.textContent='🪧 שלטים — '+(projNames[state.projectType||'p1']||state.project);
     const formEl=document.getElementById('signs-form');
@@ -2397,7 +2486,7 @@ function submitSigns(){
   const pt=state.projectType||'p1';
   const signs=(state.signs&&state.signs[pt])||[];
   if(!signs.length){alert('אין שלטים ברשימה');return;}
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
   const proj=projNames[pt]||state.project;
   const foreman=state.foreman||'';
 
@@ -2435,7 +2524,7 @@ function submitSigns(){
 }
 
 function sendSignsWhatsApp(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
   const pt=state.projectType||'p1';
   const proj=projNames[pt]||state.project;
   const foreman=state.foreman||'';
@@ -2446,7 +2535,7 @@ function sendSignsWhatsApp(){
 
 function sendSignsEmail(e){
   if(e) e.preventDefault();
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
   const pt=state.projectType||'p1';
   const proj=projNames[pt]||state.project;
   const subject=encodeURIComponent(`רשימת שלטים – ${proj} – ${new Date().toLocaleDateString('he-IL')}`);
@@ -2456,7 +2545,7 @@ function sendSignsEmail(e){
 
 async function downloadSignsExcel(){
   try{
-    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
     const pt=state.projectType||'p1';
     const signs=(state.signs&&state.signs[pt])||[];
     const proj=projNames[pt]||state.project;
@@ -2661,7 +2750,7 @@ function filterHistByProject(hist){
 function showHistory(){
   showScreen('history');
   // עדכון כותרת לפי פרויקט
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
   document.querySelector('#screen-history .hist-wrap div[style*="font-size:18px"]').textContent='היסטוריית ספירות — '+(projNames[state.projectType||'p1']||state.project);
   const el=document.getElementById('hist-list');
   if(db){
@@ -2748,6 +2837,8 @@ async function downloadHistSummary(){
 
     const chapters = state.projectType==='p2' ? [
       {title:'פרק 08 - עבודות חשמל: בניין מאיץ מרכז אנרגיה', sheet:4},
+    ] : state.projectType==='p13' ? [
+      {title:'דנון - בית ספר לבישול', sheet:15},
     ] : state.projectType==='p12' ? [
       {title:'אלישרא - סבאן', sheet:14},
     ] : state.projectType==='p11' ? [
@@ -2809,7 +2900,7 @@ async function downloadHistSummary(){
     ws.addRow([]);
 
     chapters.forEach(ch => {
-      const chRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12].filter(r=>r.sheet===ch.sheet);
+      const chRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13].filter(r=>r.sheet===ch.sheet);
       if(!chRooms.length) return;
       const sections = getSections(chRooms[0]);
 
@@ -2982,7 +3073,9 @@ async function downloadExcel(){
 
   const chapters = state.projectType==='p2' ? [
     {title:'פרק 08 - עבודות חשמל: בניין מאיץ מרכז אנרגיה', sheet:4},
-  ] : state.projectType==='p12' ? [
+  ] : state.projectType==='p13' ? [
+      {title:'דנון - בית ספר לבישול', sheet:15},
+    ] : state.projectType==='p12' ? [
       {title:'אלישרא - סבאן', sheet:14},
     ] : state.projectType==='p11' ? [
       {title:'אלישרא ETR44', sheet:13},
@@ -3370,12 +3463,14 @@ const PROJ_META = {
   p9: {name:'אלישרא ITB - פריסת כבלים', icon:'🔌'},
   p10: {name:'רפואה - מעבדת ד"ר אלחטב', icon:'🔬'},
   p11: {name:'אלישרא ETR44', icon:'🔌'},
-  p12: {name:'אלישרא - סבאן', icon:'🏭'}
+  p12: {name:'אלישרא - סבאן', icon:'🏭'},
+  p13: {name:'דנון - בית ספר לבישול', icon:'🍳'}
 };
 
 function detectProjectType(d){
   if(d.projectType && d.projectType!=='p1') return d.projectType;
   const name = (d.project||'').toLowerCase();
+  if(name.includes('דנון') || name.includes('בית ספר לבישול')) return 'p13';
   if(name.includes('סבאן')) return 'p12';
   if(name.includes('etr')) return 'p11';
   if(name.includes('אלחטב') || name.includes('אימאן')) return 'p10';
@@ -3509,7 +3604,7 @@ async function downloadPricedExcel(groupIdx){
     if(validDocs.length===0){ alert('לא נמצאו נתונים'); return; }
 
     const d0 = validDocs[0].data();
-    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12];
+    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13];
     const roomsData = {};
     const roomOrder = [];
     validDocs.forEach(doc=>{
@@ -3608,7 +3703,7 @@ async function downloadPricedExcel(groupIdx){
 
 async function downloadPricedExcelMulti(groupIdxs){
   try {
-    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12];
+    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13];
     const wb = new ExcelJS.Workbook();
     wb.creator = 'י.שכטר';
     const orange='FFF5C400', white='FFFFFFFF', darkBg='FF2d3f50';

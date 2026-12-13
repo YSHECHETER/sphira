@@ -298,6 +298,7 @@ body{font-family:'Heebo',Arial,sans-serif;background:#eef1f4;color:#2c3e50;direc
           <option value="אלישרא ETR44">
           <option value="אלישרא - סבאן">
           <option value="דנון - בית ספר לבישול">
+          <option value="חדר אוכל בשרי">
           <option value="בניין רפואה - מעבדת ד&quot;ר אימאן אלחטב">
         </datalist>
       </div>
@@ -1561,7 +1562,25 @@ const SECTIONS_P13 = [
   ]},
 ];
 
+// חדר אוכל בשרי - עבודות חשמל — לפי הצעת מחיר 15.11.2026 (עם מחירים, סה"כ 55,150 ₪ לפני מע"מ)
+const ROOMS_P14 = [
+  {id:'p14_main', name:'עבודות חשמל', floor:'חדר אוכל בשרי', type:'', sheet:16, icon:'🍽️'},
+];
+
+const SECTIONS_P14 = [
+  {name:'עבודות חשמל חדר אוכל בשרי', num:'01.1', note:'לפי הצעת מחיר חדר אוכל בשרי 15.11.2026.', items:[
+    {id:'p14_1_010',num:'01.1.010',desc:"אספקה והתקנה סליל הפסקה במפסק קיים בלוח קיים [עבודה בשעות לא שגרתיות]",unit:"יח'",est:1,price:1200},
+    {id:'p14_1_020',num:'01.1.020',desc:"אספקה והתקנה כבל ירוק 50*5 XLPE נחושת להזנת לוח חשמל [באחריות המזמין לספק] כולל תשתית כנדרש עד מרכז גג המבנה, כולל חיבורו משני הקצוות עד 50 מטר",unit:"יח'",est:1,price:13200},
+    {id:'p14_1_030',num:'01.1.030',desc:"אספקה והתקנה תעלות מחורצות 200",unit:"מטר",est:100,price:250},
+    {id:'p14_1_040',num:'01.1.040',desc:"התקנת לוח קיים במרכז הגג והתקנתו על סטנד או התקנת קונסטרוקציה שתקובע אל מעקה וקיר תחתון של המבנה",unit:"יח'",est:1,price:6800},
+    {id:'p14_1_050',num:'01.1.050',desc:"אספקה והתקנה כבל 5*16 כולל תשתית כנדרש, מרחק 30 מטר, כולל מפסק פאקט",unit:"יח'",est:2,price:3500},
+    {id:'p14_1_060',num:'01.1.060',desc:"אספקה והתקנה גיד 16 חשוף בתעלה מחורצת, 100 מטר",unit:"יח'",est:1,price:650},
+    {id:'p14_1_070',num:'01.1.070',desc:"אספקה והתקנה כבל ירוק 6*5 XLPE נחושת כולל תשתית כנדרש",unit:"יח'",est:1,price:1300},
+  ]},
+];
+
 function getSections(room){
+  if(room.sheet===16) return SECTIONS_P14;
   if(room.sheet===15) return SECTIONS_P13;
   if(room.sheet===14) return SECTIONS_P12;
   if(room.sheet===13) return SECTIONS_P11;
@@ -1592,6 +1611,7 @@ function getRooms(){
   if(state.projectType==='p11') return ROOMS_P11;
   if(state.projectType==='p12') return ROOMS_P12;
   if(state.projectType==='p13') return ROOMS_P13;
+  if(state.projectType==='p14') return ROOMS_P14;
   return ROOMS;
 }
 
@@ -1640,7 +1660,9 @@ function chooseProject(name, type){
 }
 
 function onProjectInput(val){
-  if(val.includes('דנון')||val.includes('בית ספר לבישול')){
+  if(val.includes('חדר אוכל בשרי')){
+    state.projectType='p14';
+  } else if(val.includes('דנון')||val.includes('בית ספר לבישול')){
     state.projectType='p13';
   } else if(val.includes('סבאן')){
     state.projectType='p12';
@@ -1897,7 +1919,7 @@ function countDoneItems(room){
 }
 
 function openRoom(roomId){
-  const room=[...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13].find(r=>r.id===roomId);
+  const room=[...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13,...ROOMS_P14].find(r=>r.id===roomId);
   state.currentRoom=room;
   if(!state.data[roomId]) state.data[roomId]={};
   document.getElementById('count-room-name').textContent=room.name+(room.type?' – '+room.type:'');
@@ -2141,7 +2163,7 @@ function shareSummaryImage(){
 }
 
 function showSignsSend(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
   const pt=state.projectType||'p1';
   const signs=state.signs[pt]||[];
   document.getElementById('signs-send-info').textContent=(projNames[pt]||state.project)+' | '+new Date().toLocaleDateString('he-IL');
@@ -2153,7 +2175,7 @@ function showSignsSend(){
 }
 
 function buildSignsText(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
   const pt=state.projectType||'p1';
   const signs=state.signs[pt]||[];
   const now=new Date().toLocaleDateString('he-IL');
@@ -2185,7 +2207,7 @@ function sendSignsWhatsApp(){
 
 function sendSignsEmail(e){
   e.preventDefault();
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
   const pt=state.projectType||'p1';
   const subject=encodeURIComponent(`רשימת שלטים – ${projNames[pt]||state.project} – ${new Date().toLocaleDateString('he-IL')}`);
   const body=encodeURIComponent(buildSignsText());
@@ -2222,7 +2244,7 @@ function saveToStorage(){
 
 function showSigns(){
   try{
-    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
     const titleEl=document.getElementById('signs-title');
     if(titleEl) titleEl.textContent='🪧 שלטים — '+(projNames[state.projectType||'p1']||state.project);
     const formEl=document.getElementById('signs-form');
@@ -2486,7 +2508,7 @@ function submitSigns(){
   const pt=state.projectType||'p1';
   const signs=(state.signs&&state.signs[pt])||[];
   if(!signs.length){alert('אין שלטים ברשימה');return;}
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
   const proj=projNames[pt]||state.project;
   const foreman=state.foreman||'';
 
@@ -2524,7 +2546,7 @@ function submitSigns(){
 }
 
 function sendSignsWhatsApp(){
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
   const pt=state.projectType||'p1';
   const proj=projNames[pt]||state.project;
   const foreman=state.foreman||'';
@@ -2535,7 +2557,7 @@ function sendSignsWhatsApp(){
 
 function sendSignsEmail(e){
   if(e) e.preventDefault();
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
   const pt=state.projectType||'p1';
   const proj=projNames[pt]||state.project;
   const subject=encodeURIComponent(`רשימת שלטים – ${proj} – ${new Date().toLocaleDateString('he-IL')}`);
@@ -2545,7 +2567,7 @@ function sendSignsEmail(e){
 
 async function downloadSignsExcel(){
   try{
-    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+    const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
     const pt=state.projectType||'p1';
     const signs=(state.signs&&state.signs[pt])||[];
     const proj=projNames[pt]||state.project;
@@ -2750,7 +2772,7 @@ function filterHistByProject(hist){
 function showHistory(){
   showScreen('history');
   // עדכון כותרת לפי פרויקט
-  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול'};
+  const projNames={p1:'מכון כדור הארץ',p2:'מאיץ מרכז אנרגיה',p3:'הדסה עין כרם',p4:'אלישרא HPM',p9:'אלישרא ITB פריסת כבלים',p10:'מעבדת ד"ר אלחטב',p11:'אלישרא ETR44',p12:'אלישרא - סבאן',p13:'דנון - בית ספר לבישול',p14:'חדר אוכל בשרי'};
   document.querySelector('#screen-history .hist-wrap div[style*="font-size:18px"]').textContent='היסטוריית ספירות — '+(projNames[state.projectType||'p1']||state.project);
   const el=document.getElementById('hist-list');
   if(db){
@@ -2837,6 +2859,8 @@ async function downloadHistSummary(){
 
     const chapters = state.projectType==='p2' ? [
       {title:'פרק 08 - עבודות חשמל: בניין מאיץ מרכז אנרגיה', sheet:4},
+    ] : state.projectType==='p14' ? [
+      {title:'חדר אוכל בשרי - עבודות חשמל', sheet:16},
     ] : state.projectType==='p13' ? [
       {title:'דנון - בית ספר לבישול', sheet:15},
     ] : state.projectType==='p12' ? [
@@ -2900,7 +2924,7 @@ async function downloadHistSummary(){
     ws.addRow([]);
 
     chapters.forEach(ch => {
-      const chRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13].filter(r=>r.sheet===ch.sheet);
+      const chRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13,...ROOMS_P14].filter(r=>r.sheet===ch.sheet);
       if(!chRooms.length) return;
       const sections = getSections(chRooms[0]);
 
@@ -3073,7 +3097,9 @@ async function downloadExcel(){
 
   const chapters = state.projectType==='p2' ? [
     {title:'פרק 08 - עבודות חשמל: בניין מאיץ מרכז אנרגיה', sheet:4},
-  ] : state.projectType==='p13' ? [
+  ] : state.projectType==='p14' ? [
+      {title:'חדר אוכל בשרי - עבודות חשמל', sheet:16},
+    ] : state.projectType==='p13' ? [
       {title:'דנון - בית ספר לבישול', sheet:15},
     ] : state.projectType==='p12' ? [
       {title:'אלישרא - סבאן', sheet:14},
@@ -3464,12 +3490,14 @@ const PROJ_META = {
   p10: {name:'רפואה - מעבדת ד"ר אלחטב', icon:'🔬'},
   p11: {name:'אלישרא ETR44', icon:'🔌'},
   p12: {name:'אלישרא - סבאן', icon:'🏭'},
-  p13: {name:'דנון - בית ספר לבישול', icon:'🍳'}
+  p13: {name:'דנון - בית ספר לבישול', icon:'🍳'},
+  p14: {name:'חדר אוכל בשרי', icon:'🍽️'}
 };
 
 function detectProjectType(d){
   if(d.projectType && d.projectType!=='p1') return d.projectType;
   const name = (d.project||'').toLowerCase();
+  if(name.includes('חדר אוכל בשרי')) return 'p14';
   if(name.includes('דנון') || name.includes('בית ספר לבישול')) return 'p13';
   if(name.includes('סבאן')) return 'p12';
   if(name.includes('etr')) return 'p11';
@@ -3604,7 +3632,7 @@ async function downloadPricedExcel(groupIdx){
     if(validDocs.length===0){ alert('לא נמצאו נתונים'); return; }
 
     const d0 = validDocs[0].data();
-    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13];
+    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13,...ROOMS_P14];
     const roomsData = {};
     const roomOrder = [];
     validDocs.forEach(doc=>{
@@ -3703,7 +3731,7 @@ async function downloadPricedExcel(groupIdx){
 
 async function downloadPricedExcelMulti(groupIdxs){
   try {
-    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13];
+    const allRooms = [...ROOMS,...ROOMS_P2,...ROOMS_P3,...ROOMS_P4,...ROOMS_P5,...ROOMS_P6,...ROOMS_P7,...ROOMS_P8,...ROOMS_P9,...ROOMS_P10,...ROOMS_P11,...ROOMS_P12,...ROOMS_P13,...ROOMS_P14];
     const wb = new ExcelJS.Workbook();
     wb.creator = 'י.שכטר';
     const orange='FFF5C400', white='FFFFFFFF', darkBg='FF2d3f50';
